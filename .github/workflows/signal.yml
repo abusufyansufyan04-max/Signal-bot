@@ -1,15 +1,19 @@
 name: Signal Bot
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "1,6,11,16,21,26,31,36,41,46,51,56 * * * *"
 jobs:
-  test:
+  run:
     runs-on: ubuntu-latest
     steps:
-      - name: Telegram test
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - name: Run signal
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
           CHAT_ID: ${{ secrets.CHAT_ID }}
-        run: |
-          curl -s -X POST "https://api.telegram.org/bot$BOT_TOKEN/sendMessage" \
-            -d chat_id="$CHAT_ID" \
-            -d text="Assalam o Alaikum! Tumhara Signal Bot chal gaya hai ✅ Ab signal yahin aayega."
+        run: python signal.py
