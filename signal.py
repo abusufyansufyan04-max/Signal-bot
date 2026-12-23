@@ -2,7 +2,7 @@ import os, requests
 
 TOKEN = os.environ["BOT_TOKEN"]
 CHAT = os.environ["CHAT_ID"]
-COINS = ["BTCUSDT","ETHUSDT","SOLUSDT","XRPUSDT","DOGEUSDT","BNBUSDT"]
+COINS = ["BTCUSDT","ETHUSDT","SOLUSDT","XRPUSDT"]
 TF, HTF, RR = "1H", "4H", 1.5
 FEE, SLIP, MAXB = 0.0006, 0.0002, 48
 
