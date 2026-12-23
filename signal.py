@@ -106,6 +106,7 @@ for sym in COINS:
     try:
         cs=candles(sym,TF); I=indicators(cs); T=backtest(cs,I)
         k=len(cs)-2; s=sig(cs,I,k); px=cs[-1]["c"]
+        print(sym, "signal:", s, "| trades:", len(T), "| record_ok:", record_ok(T), "| ADX:", round(I["adx"][k],1), "| RSI:", round(I["rsi"][k],1))
         if not s or not record_ok(T): continue
         if abs(px-cs[k]["c"])>=0.5*I["atr"][k]: continue
         h=htf_trend(sym)
