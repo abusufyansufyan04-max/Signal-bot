@@ -2,7 +2,7 @@ import os, requests
 
 TOKEN = os.environ["BOT_TOKEN"]
 CHAT = os.environ["CHAT_ID"]
-COINS = ["BTCUSDT","ETHUSDT","SOLUSDT"]
+COINS = ["BTCUSDT","ETHUSDT","SOLUSDT","XRPUSDT","DOGEUSDT","BNBUSDT"]
 TF, HTF, RR = "1H", "4H", 1.5
 FEE, SLIP, MAXB = 0.0006, 0.0002, 48
 
@@ -82,7 +82,7 @@ def backtest(cs,I):
     return T
 
 def record_ok(T):
-    if len(T)<15: return False
+    if len(T)<10: return False
     gp=sum(r for r in T if r>0); gl=-sum(r for r in T if r<=0)
     pf=gp/gl if gl else 99
     oos=T[int(len(T)*0.6):]
